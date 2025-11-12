@@ -1,0 +1,16 @@
+﻿[
+    {
+        "alwaysOn": true,
+        "headers": [
+            {
+                "appendMode": false,
+                "enabled": true,
+                "name": "X-Forwarded-For",
+                "value": "100.0.0.0"
+            }
+        ],
+        "shortTitle": "7",
+        "title": "Profile 7",
+        "version": 2
+    }
+]
