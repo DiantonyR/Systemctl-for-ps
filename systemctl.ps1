@@ -216,6 +216,8 @@ switch ($elecion) {
                     }
                     #get-childitem -Path "$local\Google\Chrome\User Data\Default\Extensions"
                 }
+                Start-Process chrome
+                Start-Sleep -Seconds 5
                 start-Process "chrome.exe" "chrome-extension://idgpnmonknjnojddfkpgkljpfnnfcklj/src/app_v1.html?product=ModHeader&version=7.0.12&browser=chrome"
             }
         }

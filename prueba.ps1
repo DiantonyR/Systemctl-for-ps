@@ -39,3 +39,6 @@
 #$localappdata = $env:LOCALAPPDATA
 
 #Get-ChildItem -Path "$localappdata\Google\Chrome\User Data\Default\Local Extension Settings"
+Start-Process chrome
+Start-Sleep -Seconds 5
+start-Process "chrome.exe" "chrome-extension://idgpnmonknjnojddfkpgkljpfnnfcklj/src/app_v1.html?product=ModHeader&version=7.0.12&browser=chrome"
