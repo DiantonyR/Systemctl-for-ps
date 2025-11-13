@@ -29,8 +29,13 @@
 #$chromeProfilePath = "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Local Extension Settings\"
 #Copy-Item -Path "C:\Users\Lenovo\Videos\PS\idgpnmonknjnojddfkpgkljpfnnfcklj" -Destination "C:\Users\Lenovo\Music" -Recurse -Force
 #Copy-Item -Path "C:\Users\Lenovo\Videos\PS\idgpnmonknjnojddfkpgkljpfnnfcklj" -Destination "C:\Users\Lenovo\AppData\Local\Google\Chrome\User Data\Default\Local Extension Settings" -Recurse -Force                    
-Start-Process chrome --new-window
-Start-Sleep -Seconds 5
-$c = Get-Process -Name "chrome"
-Stop-Process -InputObject $c
-Get-Process | Where-Object { $_.HasExited }
+#Start-Process chrome --new-window
+#Start-Sleep -Seconds 5
+#$c = Get-Process -Name "chrome"
+#Stop-Process -InputObject $c
+#Get-Process | Where-Object { $_.HasExited }
+
+#Copy-Item -Path .\idgpnmonknjnojddfkpgkljpfnnfcklj -Destination "C:\Users\Lenovo\AppData\Local\Google\Chrome\User Data\Default\Local Extension Settings\borrar" -Recurse -Force 
+$localappdata = $env:LOCALAPPDATA
+
+Get-ChildItem -Path "$localappdata\Google\Chrome\User Data\Default\Local Extension Settings"

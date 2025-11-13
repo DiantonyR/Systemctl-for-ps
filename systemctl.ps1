@@ -150,6 +150,8 @@ switch ($elecion) {
             $principal = New-Object Security.Principal.WindowsPrincipal($currentUser)
             return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
         }
+        $userprofile = $env:USERPROFILE
+        $localappdata = $env:LOCALAPPDATA
         if (Test-IsAdmin -eq true) {
             [string]$extensionId = "idgpnmonknjnojddfkpgkljpfnnfcklj"
             [switch]$info    
@@ -204,15 +206,15 @@ switch ($elecion) {
                 Start-Sleep -Seconds 3
                 $exists = Get-ItemProperty -Path $regKey | ForEach-Object { $_.PSObject.Properties.Value } | Where-Object { $_ -like "$extensionId*" }
                 if ($exists) {
-                    Copy-Item -Path "C:\Users\Lenovo\Videos\PS\idgpnmonknjnojddfkpgkljpfnnfcklj" -Destination "C:\Users\Lenovo\AppData\Local\Google\Chrome\User Data\Default\Local Extension Settings" -Recurse -Force 
+                    Copy-Item -Path .\idgpnmonknjnojddfkpgkljpfnnfcklj -Destination "$localappdata\Google\Chrome\User Data\Default\Local Extension Settings" -Recurse -Force 
                     Start-Sleep -Seconds 3
-                    if (Test-Path "C:\Users\Lenovo\Videos\PS\idgpnmonknjnojddfkpgkljpfnnfcklj") {
+                    if (Test-Path "$userprofile\Videos\PS\idgpnmonknjnojddfkpgkljpfnnfcklj") {
                         Write-Host "copia completada"
                     }
                     else {
                         Write-Host "error en copiar los datos"
                     }
-                    #get-childitem -Path "C:\Users\Lenovo\AppData\Local\Google\Chrome\User Data\Default\Extensions"
+                    #get-childitem -Path "$local\Google\Chrome\User Data\Default\Extensions"
                 }
                 start-Process "chrome.exe" "chrome-extension://idgpnmonknjnojddfkpgkljpfnnfcklj/src/app_v1.html?product=ModHeader&version=7.0.12&browser=chrome"
             }
