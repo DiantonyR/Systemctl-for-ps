@@ -36,6 +36,6 @@
 #Get-Process | Where-Object { $_.HasExited }
 
 #Copy-Item -Path .\idgpnmonknjnojddfkpgkljpfnnfcklj -Destination "C:\Users\Lenovo\AppData\Local\Google\Chrome\User Data\Default\Local Extension Settings\borrar" -Recurse -Force 
-$localappdata = $env:LOCALAPPDATA
+#$localappdata = $env:LOCALAPPDATA
 
-Get-ChildItem -Path "$localappdata\Google\Chrome\User Data\Default\Local Extension Settings"
+#Get-ChildItem -Path "$localappdata\Google\Chrome\User Data\Default\Local Extension Settings"
