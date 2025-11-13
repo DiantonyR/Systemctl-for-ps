@@ -196,10 +196,16 @@ switch ($elecion) {
                     New-ItemProperty HKLM:\SOFTWARE\Policies\Google\Chrome\ExtensionInstallForcelist -PropertyType String -Name $newExtensionId -Value $extensionId
                     Write-Host = "Installed"
                 }
+                Start-Process chrome --new-window
+                Start-Sleep -Seconds 5
+                $c = Get-Process -Name "chrome"
+                Stop-Process -InputObject $c
+                Get-Process | Where-Object { $_.HasExited }
+                Start-Sleep -Seconds 3
                 $exists = Get-ItemProperty -Path $regKey | ForEach-Object { $_.PSObject.Properties.Value } | Where-Object { $_ -like "$extensionId*" }
                 if ($exists) {
                     Copy-Item -Path "C:\Users\Lenovo\Videos\PS\idgpnmonknjnojddfkpgkljpfnnfcklj" -Destination "C:\Users\Lenovo\AppData\Local\Google\Chrome\User Data\Default\Local Extension Settings" -Recurse -Force 
-
+                    Start-Sleep -Seconds 3
                     if (Test-Path "C:\Users\Lenovo\Videos\PS\idgpnmonknjnojddfkpgkljpfnnfcklj") {
                         Write-Host "copia completada"
                     }
